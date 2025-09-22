@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .question {
+      font-size: 1.8rem;
+      margin: 20px 0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #ff6f91;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ff4f73;
+    }
+
+    .response {
+      margin-top: 30px;
+      font-size: 1.6rem;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #ff4f73;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hi My Love 💕</h1>
+  <div id="question" class="question">Do you love me? 🥰</div>
+  <div id="buttons" class="buttons">
+    <button onclick="nextQuestion('I knew it! 😘❤️')">Yes</button>
+    <button onclick="nextQuestion('Yay! You’re the best 💖')">Of course!</button>
+  </div>
+  <div id="response" class="response"></div>
+
+  <script>
+    const questions = [
+      {
+        q: "Do you love me? 🥰",
+        options: ["Yes", "Of course!"],
+        responses: ["I knew it! 😘❤️", "Yay! You’re the best 💖"]
+      },
+      {
+        q: "Who is the cutest? 😏",
+        options: ["Me", "You"],
+        responses: ["Nooo, it’s YOU! 😍", "Exactly! My cutie pie 💕"]
+      },
+      {
+        q: "Will you always be with me? 🌍💑",
+        options: ["Forever ❤️", "Till the end 💘"],
+        responses: ["My heart is yours forever 💖", "Together till the end of time 😘"]
+      },
+      {
+        q: "One last thing... Do you know how much I love you? 💌",
+        options: ["Infinity ♾️", "More than the stars ✨"],
+        responses: ["Yes! Infinity times infinity 💕", "Even more than the stars ✨❤️"]
+      }
+    ];
+
+    let current = 0;
+
+    function nextQuestion(message) {
+      const response = document.getElementById('response');
+      response.innerHTML = message;
+      response.classList.add('show');
+
+      setTimeout(() => {
+        response.classList.remove('show');
+        response.innerHTML = "";
+
+        current++;
+        if (current < questions.length) {
+          document.getElementById('question').innerHTML = questions[current].q;
+          const buttonsDiv = document.getElementById('buttons');
+          buttonsDiv.innerHTML = "";
+          questions[current].options.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.innerHTML = opt;
+            btn.onclick = () => nextQuestion(questions[current].responses[index]);
+            buttonsDiv.appendChild(btn);
+          });
+        } else {
+          document.getElementById('question').innerHTML = "I love you endlessly ❤️😘";
+          document.getElementById('buttons').innerHTML = "";
+        }
+      }, 1500);
+    }
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
